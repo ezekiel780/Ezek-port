@@ -19,60 +19,148 @@ document.addEventListener('click', function(event) {
 });
 
 // ===================================
-// Smooth Scrolling
+// Section snap navigation
 // ===================================
 
+const SNAP_SECTIONS = Array.from(document.querySelectorAll('section[id]'));
+let activeSectionIndex = 0;
+
+function scrollToSection(index, behavior = 'smooth') {
+    if (index < 0 || index >= SNAP_SECTIONS.length) return;
+    activeSectionIndex = index;
+    SNAP_SECTIONS[index].scrollIntoView({ behavior, block: 'start' });
+}
+
+function setActiveSection(id) {
+    document.querySelectorAll('nav a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+
+    document.querySelectorAll('.snap-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.dataset.section === id);
+    });
+
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+        scrollIndicator.style.opacity = id === 'home' ? '1' : '0';
+    }
+}
+
+function buildSnapDots() {
+    const container = document.getElementById('snapDots');
+    if (!container) return;
+
+    SNAP_SECTIONS.forEach((section) => {
+        const id = section.getAttribute('id');
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'snap-dot';
+        dot.dataset.section = id;
+        dot.setAttribute('aria-label', `Go to ${id} section`);
+        dot.addEventListener('click', () => {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('navMenu').classList.remove('active');
+        });
+        container.appendChild(dot);
+    });
+}
+
+buildSnapDots();
+
+// Smooth scrolling via nav links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const targetId = this.getAttribute('href');
-        
         if (targetId === '#') return;
-        
+
         const target = document.querySelector(targetId);
         if (target) {
-            const navHeight = document.querySelector('nav').offsetHeight;
-            const targetPosition = target.offsetTop - navHeight;
-            
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-            
-            // Close mobile menu if open
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             document.getElementById('navMenu').classList.remove('active');
         }
     });
 });
 
-// ===================================
-// Active Navigation Link on Scroll
-// ===================================
+// Active section tracking (scroll snap)
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                const id = entry.target.getAttribute('id');
+                activeSectionIndex = SNAP_SECTIONS.findIndex((s) => s.id === id);
+                setActiveSection(id);
+            }
+        });
+    },
+    { threshold: [0.45, 0.6], rootMargin: '-35% 0px -35% 0px' }
+);
 
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    const navHeight = document.querySelector('nav').offsetHeight;
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - navHeight - 100;
-        const sectionHeight = section.clientHeight;
-        
-        if (window.pageYOffset >= sectionTop) {
-            current = section.getAttribute('id');
-        }
-    });
+SNAP_SECTIONS.forEach((section) => sectionObserver.observe(section));
 
-    // Remove all active classes
-    document.querySelectorAll('nav a').forEach(link => {
-        link.classList.remove('active');
-        
-        // Add active class to current section link
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
+// Swipe up/down between sections (touch + trackpad-friendly)
+let touchStartY = 0;
+let touchStartX = 0;
+let isScrollingSection = false;
+
+document.addEventListener(
+    'touchstart',
+    (e) => {
+        touchStartY = e.changedTouches[0].screenY;
+        touchStartX = e.changedTouches[0].screenX;
+    },
+    { passive: true }
+);
+
+document.addEventListener(
+    'touchend',
+    (e) => {
+        const deltaY = touchStartY - e.changedTouches[0].screenY;
+        const deltaX = Math.abs(touchStartX - e.changedTouches[0].screenX);
+
+        if (Math.abs(deltaY) < 60 || deltaX > Math.abs(deltaY)) return;
+
+        const currentSection = SNAP_SECTIONS[activeSectionIndex];
+        const atTop = window.scrollY <= currentSection.offsetTop + 5;
+        const atBottom =
+            window.scrollY + window.innerHeight >=
+            currentSection.offsetTop + currentSection.offsetHeight - 5;
+
+        if (deltaY > 0 && atBottom) {
+            scrollToSection(activeSectionIndex + 1);
+        } else if (deltaY < 0 && atTop) {
+            scrollToSection(activeSectionIndex - 1);
         }
-    });
-});
+    },
+    { passive: true }
+);
+
+let wheelCooldown = false;
+document.addEventListener(
+    'wheel',
+    (e) => {
+        if (wheelCooldown || Math.abs(e.deltaY) < 30) return;
+
+        const currentSection = SNAP_SECTIONS[activeSectionIndex];
+        const atTop = window.scrollY <= currentSection.offsetTop + 5;
+        const atBottom =
+            window.scrollY + window.innerHeight >=
+            currentSection.offsetTop + currentSection.offsetHeight - 5;
+
+        if (e.deltaY > 0 && atBottom) {
+            e.preventDefault();
+            wheelCooldown = true;
+            scrollToSection(activeSectionIndex + 1);
+            setTimeout(() => { wheelCooldown = false; }, 700);
+        } else if (e.deltaY < 0 && atTop) {
+            e.preventDefault();
+            wheelCooldown = true;
+            scrollToSection(activeSectionIndex - 1);
+            setTimeout(() => { wheelCooldown = false; }, 700);
+        }
+    },
+    { passive: false }
+);
 
 // ===================================
 // Contact Form Submission
@@ -144,20 +232,10 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// ===================================
-// Hide Scroll Indicator on Scroll
-// ===================================
-
-window.addEventListener('scroll', function() {
-    const scrollIndicator = document.querySelector('.scroll-indicator');
-    if (scrollIndicator) {
-        if (window.scrollY > 100) {
-            scrollIndicator.style.opacity = '0';
-        } else {
-            scrollIndicator.style.opacity = '1';
-        }
-    }
-});
+// Initial active section
+if (SNAP_SECTIONS.length) {
+    setActiveSection(SNAP_SECTIONS[0].id);
+}
 
 // ===================================
 // Add Current Year to Footer
@@ -198,8 +276,8 @@ window.addEventListener('scroll', debouncedScroll);
 // Console Message
 // ===================================
 
-console.log('%c👋 Hi there!', 'font-size: 20px; color: #22c55e; font-weight: bold;');
-console.log('%cInterested in working together? Reach out at ezekielbalogun56@gmail.com', 'font-size: 14px; color: #eab308;');
+console.log('%c👋 Hi there!', 'font-size: 20px; color: #2dd4bf; font-weight: bold;');
+console.log('%cInterested in working together? Reach out at ezekielbalogun56@gmail.com', 'font-size: 14px; color: #5eead4;');
 
 // ===================================
 // Prevent Right Click (Optional - Remove if not needed)

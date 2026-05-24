@@ -1,4 +1,4 @@
-No seperate delphi from healthmate remive healthmate totally from project experience and move it fully to work experince not inside deplhi seperate work experience pls woth the live url<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="snap-dots" id="snapDots" aria-hidden="true"></div>
     <!-- Navigation -->
     <nav>
         <div class="container">
@@ -31,7 +32,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
         <div class="hero-content">
             <!-- Profile Picture -->
             <img src="images/Picture.jpg" alt="Ezekiel Balogun Oluwatosin"
-                style="width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:1rem; border:3px solid #6366f1;">
+                style="width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:1rem; border:3px solid var(--primary-color);">
 
            <h1>Ezekiel Balogun Oluwatosin</h1>
         <p class="subtitle">Full-Stack Software Engineer (RESS) & DevOps/Cloud Engineer</p>
@@ -44,7 +45,10 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                 <a href="files/cv.pdf" class="btn btn-secondary" download>Download CV</a>
             </div>
         </div>
-        <div class="scroll-indicator">↓</div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <span class="scroll-indicator-label">Swipe up</span>
+            <span class="scroll-indicator-arrow">↑</span>
+        </div>
     </section>
 
     <!-- Professional Profile Section -->
@@ -56,7 +60,6 @@ No seperate delphi from healthmate remive healthmate totally from project experi
         Experienced in backend development (Django, FastAPI, Node.js/Express, TypeScript), modern React/Next.js frontends, authentication systems, and API design.
         Skilled in Docker, Kubernetes, and AWS infrastructure using Terraform for production-ready deployments.
     </p>
-            </p>
             <p style="font-size: 1.1rem; line-height: 1.8; color: #f1f5f9;">
                 Passionate about building maintainable software systems underpinned by clean architecture,
                 infrastructure-as-code, observability (Prometheus/Grafana), and secure CI/CD pipelines that drive continuous delivery.
@@ -222,7 +225,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                     <span class="tag">Swagger</span>
                 </div>
                 <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
-                    <p><strong>Live:</strong> <a href="https://delphieduhub.com/" target="_blank" style="color: #22d3ee;">delphieduhub.com</a></p>
+                    <p><strong>Live:</strong> <a href="https://delphieduhub.com/" target="_blank" style="color: var(--link-color);">delphieduhub.com</a></p>
                 </div>
             </div>
 
@@ -255,7 +258,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                     <span class="tag">Docker</span>
                 </div>
                 <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
-                    <p><strong>Live:</strong> <a href="https://healthmate.archsaintnexus.com/" target="_blank" style="color: #22d3ee;">healthmate.archsaintnexus.com</a></p>
+                    <p><strong>Live:</strong> <a href="https://healthmate.archsaintnexus.com/" target="_blank" style="color: var(--link-color);">healthmate.archsaintnexus.com</a></p>
                 </div>
             </div>
 
@@ -317,7 +320,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
     </div>
 
     <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
-        <p><strong>Live:</strong> <a href="https://concierge.archsaintnexus.com/" target="_blank" style="color: #22d3ee;">concierge.archsaintnexus.com</a></p>
+        <p><strong>Live:</strong> <a href="https://concierge.archsaintnexus.com/" target="_blank" style="color: var(--link-color);">concierge.archsaintnexus.com</a></p>
     </div>
 </div>
             <!-- ArchsaintNexus Django Intern -->
@@ -354,9 +357,9 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                 <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
                     <p><strong>Links:</strong></p>
                     <ul style="margin-top: 0.5rem;">
-                        <li><a href="https://github.com/ezekiel780/Archsaint-Backend" target="_blank" style="color: #22d3ee;">GitHub: Archsaint-Backend</a></li>
-                        <li><a href="https://archsaint-backend-1.onrender.com/api/docs/" target="_blank" style="color: #22d3ee;">Live API Docs</a></li>
-                        <li><a href="https://archsaint-frontend.vercel.app/" target="_blank" style="color: #22d3ee;">Frontend</a></li>
+                        <li><a href="https://github.com/ezekiel780/Archsaint-Backend" target="_blank" style="color: var(--link-color);">GitHub: Archsaint-Backend</a></li>
+                        <li><a href="https://archsaint-backend-1.onrender.com/api/docs/" target="_blank" style="color: var(--link-color);">Live API Docs</a></li>
+                        <li><a href="https://archsaint-frontend.vercel.app/" target="_blank" style="color: var(--link-color);">Frontend</a></li>
                     </ul>
                 </div>
             </div>
@@ -393,7 +396,7 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                 <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;">
                     <p><strong>Links:</strong></p>
                     <ul style="margin-top: 0.5rem;">
-                        <li><a href="https://github.com/ezekiel780/logistics" target="_blank" style="color: #22d3ee;">GitHub: ezekiel780/logistics</a></li>
+                        <li><a href="https://github.com/ezekiel780/logistics" target="_blank" style="color: var(--link-color);">GitHub: ezekiel780/logistics</a></li>
                     </ul>
                 </div>
             </div>
@@ -583,9 +586,9 @@ No seperate delphi from healthmate remive healthmate totally from project experi
                 <div class="social-links" style="margin-top: 1.5rem;">
                     <p style="font-weight: 600; margin-bottom: 0.5rem;">Connect With Me:</p>
                     <ul style="list-style: none; padding: 0;">
-                        <li><a href="https://linkedin.com/in/balogun-ezekiel-474a90323/" target="_blank" style="color: #22d3ee; text-decoration: none;">LinkedIn Profile</a></li>
-                        <li><a href="https://github.com/ezekiel780" target="_blank" style="color: #22d3ee; text-decoration: none;">GitHub Profile</a></li>
-                        <li><a href="https://ezek-port.vercel.app/" target="_blank" style="color: #22d3ee; text-decoration: none;">Portfolio Website</a></li>
+                        <li><a href="https://linkedin.com/in/balogun-ezekiel-474a90323/" target="_blank" style="color: var(--link-color); text-decoration: none;">LinkedIn Profile</a></li>
+                        <li><a href="https://github.com/ezekiel780" target="_blank" style="color: var(--link-color); text-decoration: none;">GitHub Profile</a></li>
+                        <li><a href="https://ezek-port.vercel.app/" target="_blank" style="color: var(--link-color); text-decoration: none;">Portfolio Website</a></li>
                     </ul>
                 </div>
                 <div class="services-list" style="margin-top: 1.5rem;">
