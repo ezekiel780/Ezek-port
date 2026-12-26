@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Balogun Ezekiel | Portfolio",
-  description: "Full-Stack Software Engineer & DevSecOps Engineer Portfolio",
+  description:
+    "Senior Software Engineer | Solution Architect | CNCF KCNA Certified",
   icons: {
     icon: "/favicon.png",
   },

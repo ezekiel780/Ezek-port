@@ -33,6 +33,7 @@ export default function Contact() {
           <Link
             href="https://ordfellow.com"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
             ordfellow.com
@@ -40,6 +41,7 @@ export default function Contact() {
           <Link
             href="https://github.com/ezekiel780"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
             GitHub
@@ -47,6 +49,7 @@ export default function Contact() {
           <Link
             href="https://linkedin.com/in/balogun-ezekiel-474a90323"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
             LinkedIn

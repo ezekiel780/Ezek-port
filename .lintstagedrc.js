@@ -3,4 +3,4 @@ const config = {
   "*.{json,md,yml,yaml,css}": ["prettier --write"],
 };
 
-export default config;
+module.exports = config;

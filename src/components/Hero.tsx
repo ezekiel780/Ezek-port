@@ -7,13 +7,16 @@ export default function Hero() {
         <h1 className="mb-6 text-4xl font-bold md:text-5xl">
           Balogun Ezekiel Oluwatosin
         </h1>
-        <h3 className="mb-4 text-2xl font-semibold">Howdy 👋</h3>
+        <p className="mb-6 text-xl font-semibold md:text-2xl">
+          Senior Software Engineer | Solution Architect | CNCF KCNA Certified
+        </p>
         <p className="mx-auto mb-8 max-w-3xl text-lg md:text-xl">
-          I am a Full-Stack Software Engineer and CNCF Certified Cloud Native
-          Engineer with 5+ years of experience building scalable fintech,
-          healthcare, and EdTech platforms — specialising in event-driven
-          systems, idempotent payment APIs, webhook handling, and transactional
-          data integrity at scale.
+          Senior Software Engineer and Solution Architect with 5+ years across
+          fintech, healthcare, legal publishing and EdTech. Lead the
+          architecture, backend and cloud infrastructure of DYNASTY, an
+          AI-powered multi-tenant HR platform in Java (Spring Boot). Strong in
+          transactional integrity, idempotent payment APIs, access control and
+          production incident response.
         </p>
         <Link
           href="/resume.pdf"

@@ -1,25 +1,20 @@
 import Link from "next/link";
-import { FaTwitter, FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
 const socialLinks = [
   {
-    href: "https://twitter.com/Ewave07",
-    icon: FaTwitter,
-    label: "Twitter",
-  },
-  {
-    href: "mailto:iyayiemmanuel1@gmail.com",
+    href: "mailto:ezekielbalogun56@gmail.com",
     icon: MdEmail,
     label: "Email",
   },
   {
-    href: "https://www.linkedin.com/in/osagie-iyayi-a277b21ab/",
+    href: "https://linkedin.com/in/balogun-ezekiel-474a90323",
     icon: FaLinkedinIn,
     label: "LinkedIn",
   },
   {
-    href: "https://github.com/E-wave112",
+    href: "https://github.com/ezekiel780",
     icon: FaGithub,
     label: "GitHub",
   },
@@ -37,7 +32,6 @@ export default function Footer() {
         say hi.
       </p>
 
-      {/* Social Icons */}
       <div className="mb-8 flex justify-center gap-8">
         {socialLinks.map((social) => (
           <Link
@@ -53,7 +47,6 @@ export default function Footer() {
         ))}
       </div>
 
-      {/* Copyright */}
       <div className="mx-8 border-t border-slate-600 pt-4">
         <p className="text-gray-400">
           &copy; {currentYear} Copyright{" "}
